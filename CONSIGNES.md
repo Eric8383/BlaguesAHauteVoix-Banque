@@ -14,6 +14,14 @@ L'appli lit `version.json` puis `banque.json` sur la branche `main` et se met à
 Identifiants des thèmes : famille, enfants, animaux, boulot, informatique, voiture, docteur, ecole, sport, cuisine,
 toto, devinettes, jeuxdemots, absurde, science, regions, vieuxcouple, monsieurmadame, belges, humournoir.
 
+## Demandes déjà traitées : demandes_traitees.json
+
+L'intégration GitHub de Claude n'a pas le droit de commenter ni de fermer les issues (erreur 403).
+Les issues restent donc ouvertes : une demande est « faite » quand son numéro figure dans
+`demandes_traitees.json` (`{"<numéro>": {"version": "X.Y", "nombre": N, "themes": "...", "traitee_le": "AAAA-MM-JJ"}}`).
+Avant tout traitement, ignorer toute issue déjà listée dans ce fichier. Après publication, y ajouter la demande
+(dans le même commit que la banque).
+
 ## Traitement d'une demande (issue ouverte « Demande : N blagues — … »)
 
 Le corps de l'issue contient `nombre:` et `themes:` (identifiants séparés par des virgules, ou `tous`).
@@ -28,4 +36,4 @@ Le corps de l'issue contient `nombre:` et `themes:` (identifiants séparés par 
    leur identifiant changerait et l'historique des appareils serait perdu).
 5. Augmenter la version (1.1 → 1.2 → 1.3…), reconstruire `banque.json`, mettre à jour `version.json`.
 6. Commit « Banque vX.Y : +N blagues (thèmes) » et push sur `main`.
-7. Commenter l'issue (« Ajouté dans la banque vX.Y : N blagues ») puis la fermer.
+7. Ajouter la demande dans `demandes_traitees.json` (même commit). Essayer ensuite de commenter et fermer l'issue ; en cas d'erreur 403, ne pas insister.
